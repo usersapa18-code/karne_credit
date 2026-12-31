@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ary" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="كارني الكريدي" />
+  <title>كارني الكريدي</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-2: #edf1f7;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.12);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.12);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-pill {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-pill:active { transform: scale(0.97); }
+
+    /* Language dropdown */
+    .lang-wrap { position: relative; }
+    .lang-menu {
+      position: absolute;
+      top: 115%;
+      inset-inline-end: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      min-width: 150px;
+      z-index: 60;
+      overflow: hidden;
+      display: none;
+    }
+    .lang-menu.open { display: block; }
+    .lang-option {
+      width: 100%;
+      text-align: start;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lang-option:hover, .lang-option.active {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .summary-card.green { border-inline-start: 4px solid var(--green); }
+    .summary-card.red { border-inline-start: 4px solid var(--red); }
+
+    .summary-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .summary-amount {
+      font-size: 1.25rem;
+      font-weight: 800;
+      direction: ltr;
+      text-align: start;
+    }
+    .summary-card.green .summary-amount { color: var(--green); }
+    .summary-card.red .summary-amount { color: var(--red); }
+
+    /* Backup bar */
+    .backup-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+
+    /* Add client row */
+    .clients-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .count-badge {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* Search & Filter */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .input:focus { border-color: var(--primary); }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filter-panel {
+      display: none;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-panel.open { display: flex; }
+
+    .filter-chip {
+      flex: 1;
+      min-width: 95px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Client list */
+    .client-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .client-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s;
+    }
+    .client-card:active { transform: scale(0.985); }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+    }
+
+    .client-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .client-name {
+      font-weight: 700;
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .client-phone {
+      font-size: 0.82rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: start;
+      margin-top: 2px;
+    }
+
+    .client-balance {
+      text-align: end;
+      flex-shrink: 0;
+    }
+    .balance-val {
+      font-weight: 800;
+      font-size: 1rem;
+      direction: ltr;
+    }
+    .balance-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 3px;
+    }
+    .pos .balance-val { color: var(--green); }
+    .pos .balance-tag { background: var(--green-bg); color: var(--green); }
+    .neg .balance-val { color: var(--red); }
+    .neg .balance-tag { background: var(--red-bg); color: var(--red); }
+    .zero .balance-val { color: var(--muted); }
+    .zero .balance-tag { background: var(--surface-2); color: var(--muted); }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    /* Detail View */
+    .detail-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .detail-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .detail-balance-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .detail-balance-box .big {
+      font-size: 1.6rem;
+      font-weight: 900;
+      direction: ltr;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Transaction form */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tx-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-gave {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-took {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Tx list */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tx-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tx-left { flex: 1; min-width: 0; }
+    .tx-type { font-weight: 700; font-size: 0.9rem; }
+    .tx-date { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .tx-note { font-size: 0.82rem; color: var(--text); opacity: 0.85; margin-top: 3px; word-break: break-word; }
+
+    .tx-right {
+      text-align: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tx-amount {
+      font-weight: 800;
+      font-size: 0.98rem;
+      direction: ltr;
+    }
+    .tx-amount.gave { color: var(--green); }
+    .tx-amount.took { color: var(--red); }
+
+    .icon-del {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.05rem;
+      padding: 4px;
+    }
+    .icon-del:hover { color: var(--red); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .photo-preview {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      display: block;
+      margin: 6px auto 10px;
+      background: var(--surface-2);
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .modal-footer button { flex: 1; }
+
+    .share-preview-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <div class="header">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="backBtn" class="btn-pill hidden" onclick="goHome()">⬅</button>
+        <h1 class="app-title" id="appTitle">كارني الكريدي</h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn-pill" id="themeBtn" onclick="toggleTheme()" title="Dark mode">🌙</button>
+        <div class="lang-wrap">
+          <button class="btn-pill" id="langBtn" onclick="toggleLangMenu(event)">🌐 <span id="langBtnText">اللغة</span></button>
+          <div class="lang-menu" id="langMenu">
+            <button class="lang-option" data-lang="fr" onclick="setLang('fr')">Français</button>
+            <button class="lang-option" data-lang="en" onclick="setLang('en')">English</button>
+            <button class="lang-option" data-lang="ar" onclick="setLang('ar')">العربية</button>
+            <button class="lang-option" data-lang="ary" onclick="setLang('ary')">الدارجة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <div class="summary-grid">
+        <div class="summary-card green">
+          <div class="summary-label" id="lblTotalOwedToMe">كنتسال الناس</div>
+          <div class="summary-amount" id="totalOwedToMe">0.00 DH</div>
+        </div>
+        <div class="summary-card red">
+          <div class="summary-label" id="lblTotalIOwe">الناس كيتسالوني</div>
+          <div class="summary-amount" id="totalIOwe">0.00 DH</div>
+        </div>
+      </div>
+
+      <div class="backup-bar">
+        <button class="btn-secondary" onclick="exportBackup()">💾 <span id="lblExport">نسخة احتياطية</span></button>
+        <button class="btn-secondary" onclick="document.getElementById('importFile').click()">📥 <span id="lblImport">رجع نسخة احتياطية</span></button>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importBackup(event)" />
+      </div>
+
+      <div class="clients-top">
+        <button class="btn-primary" style="flex:1;" onclick="openClientModal()">➕ <span id="lblAddClient">زيد شخص</span></button>
+        <div class="count-badge" id="clientsCount">0</div>
+      </div>
+
+      <div class="search-row">
+        <input type="text" id="searchInput" class="input" oninput="renderClients()" placeholder="قلب بالسمية ولا النمرة..." />
+        <button class="filter-btn" id="filterToggleBtn" onclick="toggleFilterPanel()" title="Filter">☰</button>
+      </div>
+
+      <div class="filter-panel" id="filterPanel">
+        <button class="filter-chip active" data-filter="all" onclick="setFilter('all')" id="filterAll">الكل (0)</button>
+        <button class="filter-chip" data-filter="owed" onclick="setFilter('owed')" id="filterOwed">كنتسالهم (0)</button>
+        <button class="filter-chip" data-filter="owe" onclick="setFilter('owe')" id="filterOwe">كيتسالوني (0)</button>
+      </div>
+
+      <div class="client-list" id="clientList"></div>
+    </div>
+
+    <!-- CLIENT DETAIL VIEW -->
+    <div id="detailView" class="hidden">
+      <div class="detail-header">
+        <div class="detail-top">
+          <div id="detailAvatar" class="detail-avatar"></div>
+          <div style="flex:1;min-width:0;">
+            <div id="detailName" style="font-size:1.15rem;font-weight:800;"></div>
+            <div id="detailPhone" style="font-size:0.88rem;color:var(--muted);direction:ltr;text-align:start;"></div>
+          </div>
+          <button class="btn-secondary" onclick="openClientModal(currentClientId)" id="lblEditBtn">✏️</button>
+        </div>
+
+        <div class="detail-balance-box" id="detailBalanceBox">
+          <div style="font-size:0.8rem;color:var(--muted);font-weight:600;" id="detailBalanceLabel"></div>
+          <div class="big" id="detailBalanceVal">0.00 DH</div>
+        </div>
+
+        <div class="share-grid">
+          <button class="btn-wa" onclick="shareWhatsAppImage()">📲 <span id="lblShareWa">صيفط التصويرة فواتساب</span></button>
+          <button class="btn-secondary" onclick="copyAccountText()">📋 <span id="lblCopyAcc">كوبي الحساب</span></button>
+        </div>
+        <button class="btn-danger" style="width:100%;" onclick="deleteCurrentClient()">🗑️ <span id="lblDeleteClient">مسح الشخص</span></button>
+      </div>
+
+      <!-- Add Transaction -->
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:10px;" id="lblNewTx">عملية جديدة</div>
+        <div class="form-grid">
+          <div class="field" style="margin:0;">
+            <label id="lblAmount">المبلغ (DH)</label>
+            <input type="number" step="0.01" min="0" id="txAmount" class="input" placeholder="0.00" inputmode="decimal" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label id="lblDate">التاريخ</label>
+            <input type="date" id="txDate" class="input" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label id="lblNote">ملاحظة (اختيارية)</label>
+          <input type="text" id="txNote" class="input" placeholder="..." />
+        </div>
+        <div class="tx-actions">
+          <button class="btn-gave" onclick="addTransaction('gave')" id="lblBtnGave">أنا عطيتو (+)</button>
+          <button class="btn-took" onclick="addTransaction('took')" id="lblBtnTook">هو عطاني (-)</button>
+        </div>
+      </div>
+
+      <!-- Transactions List -->
+      <div style="font-weight:800;margin-bottom:8px;padding-inline:4px;" id="lblTxHistory">العمليات</div>
+      <div class="tx-list" id="txList"></div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Client Modal -->
+  <div class="modal-backdrop" id="clientModal">
+    <div class="modal">
+      <div class="modal-title" id="clientModalTitle">زيد شخص</div>
+      <img id="photoPreview" class="photo-preview hidden" alt="preview" />
+      <div class="field">
+        <label id="lblFirstName">السمية</label>
+        <input type="text" id="cFirstName" class="input" />
+      </div>
+      <div class="field">
+        <label id="lblLastName">الكنية</label>
+        <input type="text" id="cLastName" class="input" />
+      </div>
+      <div class="field">
+        <label id="lblPhone">النمرة</label>
+        <input type="tel" id="cPhone" class="input" placeholder="06XXXXXXXX" style="direction:ltr;text-align:start;" />
+      </div>
+      <div class="field">
+        <label id="lblPhoto">تصويرة (اختيارية)</label>
+        <input type="file" id="cPhoto" class="input" accept="image/*" onchange="handlePhotoUpload(event)" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeClientModal()" id="lblCancel">إلغاء</button>
+        <button class="btn-primary" onclick="saveClient()" id="lblSave">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Fallback Modal -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal">
+      <div class="modal-title" id="shareModalTitle">التصويرة واجدة</div>
+      <img id="sharePreviewImg" class="share-preview-img" alt="Statement" />
+      <div class="modal-footer" style="flex-direction:column;">
+        <a id="downloadImgLink" download="credit.png" class="btn-primary" style="text-decoration:none;width:100%;">💾 <span id="lblDownloadImg">حفظ التصويرة</span></a>
+        <a id="waChatLink" target="_blank" rel="noopener" class="btn-wa" style="text-decoration:none;width:100%;">💬 <span id="lblOpenWa">فتح شات واتساب</span></a>
+        <button class="btn-secondary" onclick="closeShareModal()" style="width:100%;" id="lblCloseShare">سد</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'karne_credit_data_v1';
+    const LANG_KEY = 'karne_credit_lang_v1';
+    const THEME_KEY = 'karne_credit_theme_v1';
+
+    const I18N = {
+      ary: {
+        dir: 'rtl',
+        langName: 'اللغة',
+        appTitle: 'كارني الكريدي',
+        owedToMe: 'كنتسال الناس',
+        iOwe: 'الناس كيتسالوني',
+        exportBtn: 'نسخة احتياطية',
+        importBtn: 'رجع نسخة احتياطية',
+        addClient: 'زيد شخص',
+        clientsWord: 'كليان',
+        searchPh: 'قلب بالسمية ولا النمرة...',
+        filterAll: 'الكل',
+        filterOwed: 'كنتسالهم',
+        filterOwe: 'كيتسالوني',
+        emptyClients: 'ما كاين حتى شخص دابا. زيد أول كليان!',
+        emptyTx: 'ما كاينين حتى عمليات دابا.',
+        balPos: 'كنتسالو',
+        balNeg: 'خاصني نعطيه',
+        balZero: 'حساب مصفي',
+        shareWa: 'صيفط التصويرة فواتساب',
+        copyAcc: 'كوبي الحساب',
+        deleteClient: 'مسح الشخص',
+        newTx: 'عملية جديدة',
+        amount: 'المبلغ (DH)',
+        date: 'التاريخ',
+        note: 'ملاحظة (اختيارية)',
+        btnGave: 'أنا عطيتو (+)',
+        btnTook: 'هو عطاني (-)',
+        txHistory: 'العمليات',
+        txGave: 'عطيتو',
+        txTook: 'عطاني',
+        modalAdd: 'زيد شخص',
+        modalEdit: 'بدل معلومات الشخص',
+        firstName: 'السمية',
+        lastName: 'الكنية',
+        phone: 'النمرة',
+        photo: 'تصويرة (اختيارية)',
+        cancel: 'إلغاء',
+        save: 'حفظ',
+        confirmDeleteClient: 'واش متأكد بغيتي تمسح هاد الشخص وجميع العمليات ديالو؟',
+        confirmDeleteTx: 'واش متأكد بغيتي تمسح هاد العملية؟',
+        enterName: 'دخل السمية بعدا',
+        enterAmount: 'دخل مبلغ صحيح',
+        copied: 'تكوبا الحساب!',
+        backupSaved: 'تدارت النسخة الاحتياطية!',
+        backupRestored: 'رجعات النسخة الاحتياطية بنجاح!',
+        backupInvalid: 'هاد الملف ماشي نسخة احتياطية صحيحة',
+        shareReady: 'التصويرة واجدة للمشاركة',
+        downloadImg: 'حفظ التصويرة',
+        openWa: 'فتح شات واتساب',
+        close: 'سد',
+        currency: 'DH',
+        tblDate: 'التاريخ',
+        tblGave: 'عطيتك',
+        tblTook: 'عطيتيني',
+        tblBal: 'الباقي',
+        tblTotal: 'الباقي الإجمالي',
+        today: 'تاريخ اليوم',
+        statementTitle: 'كشف الحساب'
+      },
+      ar: {
+        dir: 'rtl',
+        langName: 'اللغة',
+        appTitle: 'دفتر الديون',
+        owedToMe: 'لي عند الناس',
+        iOwe: 'علي للناس',
+        exportBtn: 'نسخة احتياطية',
+        importBtn: 'استعادة نسخة',
+        addClient: 'إضافة شخص',
+        clientsWord: 'عميل',
+        searchPh: 'ابحث بالاسم أو الرقم...',
+        filterAll: 'الكل',
+        filterOwed: 'أطلبهم',
+        filterOwe: 'يطلبونني',
+        emptyClients: 'لا يوجد أشخاص حالياً. أضف أول عميل!',
+        emptyTx: 'لا توجد عمليات مسجلة بعد.',
+        balPos: 'عليه لك',
+        balNeg: 'له عليك',
+        balZero: 'الحساب مصفر',
+        shareWa: 'إرسال الصورة عبر واتساب',
+        copyAcc: 'نسخ الحساب',
+        deleteClient: 'حذف الشخص',
+        newTx: 'عملية جديدة',
+        amount: 'المبلغ (DH)',
+        date: 'التاريخ',
+        note: 'ملاحظة (اختيارية)',
+        btnGave: 'أعطيته (+)',
+        btnTook: 'أعطاني (-)',
+        txHistory: 'العمليات',
+        txGave: 'أعطيته',
+        txTook: 'أعطاني',
+        modalAdd: 'إضافة شخص',
+        modalEdit: 'تعديل بيانات الشخص',
+        firstName: 'الاسم',
+        lastName: 'النسب',
+        phone: 'رقم الهاتف',
+        photo: 'صورة (اختيارية)',
+        cancel: 'إلغاء',
+        save: 'حفظ',
+        confirmDeleteClient: 'هل أنت متأكد من حذف هذا الشخص وجميع عملياته؟',
+        confirmDeleteTx: 'هل أنت متأكد من حذف هذه العملية؟',
+        enterName: 'يرجى إدخال الاسم',
+        enterAmount: 'يرجى إدخال مبلغ صحيح',
+        copied: 'تم نسخ الحساب!',
+        backupSaved: 'تم حفظ النسخة الاحتياطية!',
+        backupRestored: 'تمت استعادة البيانات بنجاح!',
+        backupInvalid: 'ملف غير صالح',
+        shareReady: 'الصورة جاهزة للمشاركة',
+        downloadImg: 'تحميل الصورة',
+        openWa: 'فتح محادثة واتساب',
+        close: 'إغلاق',
+        currency: 'DH',
+        tblDate: 'التاريخ',
+        tblGave: 'أعطيتك',
+        tblTook: 'أعطيتني',
+        tblBal: 'الباقي',
+        tblTotal: 'الرصيد الإجمالي',
+        today: 'تاريخ اليوم',
+        statementTitle: 'كشف الحساب'
+      },
+      fr: {
+        dir: 'ltr',
+        langName: 'La langue',
+        appTitle: 'Carnet de Crédit',
+        owedToMe: "On me doit",
+        iOwe: 'Je dois',
+        exportBtn: 'Sauvegarde',
+        importBtn: 'Restaurer',
+        addClient: 'Ajouter',
+        clientsWord: 'clients',
+        searchPh: 'Rechercher par nom ou tél...',
+        filterAll: 'Tous',
+        filterOwed: 'Me doivent',
+        filterOwe: 'Je dois',
+        emptyClients: 'Aucun contact. Ajoutez votre premier client !',
+        emptyTx: 'Aucune opération enregistrée.',
+        balPos: 'Il me doit',
+        balNeg: 'Je lui dois',
+        balZero: 'Soldé',
+        shareWa: 'Envoyer image WhatsApp',
+        copyAcc: 'Copier le compte',
+        deleteClient: 'Supprimer le contact',
+        newTx: 'Nouvelle opération',
+        amount: 'Montant (DH)',
+        date: 'Date',
+        note: 'Note (optionnelle)',
+        btnGave: "J'ai donné (+)",
+        btnTook: "Il m'a donné (-)",
+        txHistory: 'Opérations',
+        txGave: 'Donné',
+        txTook: 'Reçu',
+        modalAdd: 'Ajouter un contact',
+        modalEdit: 'Modifier le contact',
+        firstName: 'Prénom',
+        lastName: 'Nom',
+        phone: 'Téléphone',
+        photo: 'Photo (optionnelle)',
+        cancel: 'Annuler',
+        save: 'Enregistrer',
+        confirmDeleteClient: 'Supprimer ce contact et toutes ses opérations ?',
+        confirmDeleteTx: 'Supprimer cette opération ?',
+        enterName: 'Veuillez saisir le prénom',
+        enterAmount: 'Veuillez saisir un montant valide',
+        copied: 'Compte copié !',
+        backupSaved: 'Sauvegarde téléchargée !',
+        backupRestored: 'Sauvegarde restaurée !',
+        backupInvalid: 'Fichier invalide',
+        shareReady: 'Image prête à partager',
+        downloadImg: "Enregistrer l'image",
+        openWa: 'Ouvrir WhatsApp',
+        close: 'Fermer',
+        currency: 'DH',
+        tblDate: 'Date',
+        tblGave: 'Donné',
+        tblTook: 'Reçu',
+        tblBal: 'Solde',
+        tblTotal: 'Solde Total',
+        today: "Date d'aujourd'hui",
+        statementTitle: 'Relevé de Compte'
+      },
+      en: {
+        dir: 'ltr',
+        langName: 'Language',
+        appTitle: 'Credit Book',
+        owedToMe: 'Owed to me',
+        iOwe: 'I owe',
+        exportBtn: 'Backup',
+        importBtn: 'Restore',
+        addClient: 'Add person',
+        clientsWord: 'clients',
+        searchPh: 'Search by name or phone...',
+        filterAll: 'All',
+        filterOwed: 'Owe me',
+        filterOwe: 'I owe',
+        emptyClients: 'No clients yet. Add your first one!',
+        emptyTx: 'No transactions yet.',
+        balPos: 'Owes me',
+        balNeg: 'I owe',
+        balZero: 'Settled',
+        shareWa: 'Share WhatsApp Image',
+        copyAcc: 'Copy account',
+        deleteClient: 'Delete person',
+        newTx: 'New transaction',
+        amount: 'Amount (DH)',
+        date: 'Date',
+        note: 'Note (optional)',
+        btnGave: 'I gave (+)',
+        btnTook: 'He gave me (-)',
+        txHistory: 'Transactions',
+        txGave: 'Gave',
+        txTook: 'Received',
+        modalAdd: 'Add person',
+        modalEdit: 'Edit person',
+        firstName: 'First name',
+        lastName: 'Last name',
+        phone: 'Phone',
+        photo: 'Photo (optional)',
+        cancel: 'Cancel',
+        save: 'Save',
+        confirmDeleteClient: 'Delete this person and all their transactions?',
+        confirmDeleteTx: 'Delete this transaction?',
+        enterName: 'Please enter a name',
+        enterAmount: 'Please enter a valid amount',
+        copied: 'Account copied!',
+        backupSaved: 'Backup saved!',
+        backupRestored: 'Backup restored!',
+        backupInvalid: 'Invalid backup file',
+        shareReady: 'Image ready to share',
+        downloadImg: 'Save Image',
+        openWa: 'Open WhatsApp chat',
+        close: 'Close',
+        currency: 'DH',
+        tblDate: 'Date',
+        tblGave: 'I gave',
+        tblTook: 'You gave',
+        tblBal: 'Balance',
+        tblTotal: 'Total Balance',
+        today: "Today's date",
+        statementTitle: 'Account Statement'
+      }
+    };
+
+    let state = { clients: [] };
+    let currentLang = localStorage.getItem(LANG_KEY) || 'ary';
+    let currentFilter = 'all';
+    let currentClientId = null;
+    let editingClientId = null;
+    let tempPhotoData = null;
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ary[key] || key;
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = JSON.parse(raw);
+        if (!Array.isArray(state.clients)) state.clients = [];
+      } catch (e) {
+        state = { clients: [] };
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeBtn').textContent = '☀️';
+      } else {
+        document.getElementById('themeBtn').textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function formatMoney(n) {
+      const val = Number(n) || 0;
+      return val.toFixed(2) + ' ' + t('currency');
+    }
+
+    function getClientBalance(client) {
+      return (client.transactions || []).reduce((sum, tx) => {
+        const amt = Number(tx.amount) || 0;
+        return tx.type === 'gave' ? sum + amt : sum - amt;
+      }, 0);
+    }
+
+    function getFullName(c) {
+      return [c.firstName, c.lastName].filter(Boolean).join(' ').trim();
+    }
+
+    function getInitials(c) {
+      const f = (c.firstName || '').trim().charAt(0);
+      const l = (c.lastName || '').trim().charAt(0);
+      return (f + l).toUpperCase() || '?';
+    }
+
+    function toggleLangMenu(e) {
+      e.stopPropagation();
+      document.getElementById('langMenu').classList.toggle('open');
+    }
+
+    document.addEventListener('click', () => {
+      document.getElementById('langMenu').classList.remove('open');
+    });
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      document.getElementById('langMenu').classList.remove('open');
+      applyLanguage();
+      renderHome();
+      if (currentClientId) renderDetail();
+    }
+
+    function applyLanguage() {
+      const dir = t('dir');
+      document.documentElement.dir = dir;
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+      });
+
+      document.getElementById('langBtnText').textContent = t('langName');
+      document.getElementById('appTitle').textContent = t('appTitle');
+      document.getElementById('lblTotalOwedToMe').textContent = t('owedToMe');
+      document.getElementById('lblTotalIOwe').textContent = t('iOwe');
+      document.getElementById('lblExport').textContent = t('exportBtn');
+      document.getElementById('lblImport').textContent = t('importBtn');
+      document.getElementById('lblAddClient').textContent = t('addClient');
+      document.getElementById('searchInput').placeholder = t('searchPh');
+      document.getElementById('lblShareWa').textContent = t('shareWa');
+      document.getElementById('lblCopyAcc').textContent = t('copyAcc');
+      document.getElementById('lblDeleteClient').textContent = t('deleteClient');
+      document.getElementById('lblNewTx').textContent = t('newTx');
+      document.getElementById('lblAmount').textContent = t('amount');
+      document.getElementById('lblDate').textContent = t('date');
+      document.getElementById('lblNote').textContent = t('note');
+      document.getElementById('lblBtnGave').textContent = t('btnGave');
+      document.getElementById('lblBtnTook').textContent = t('btnTook');
+      document.getElementById('lblTxHistory').textContent = t('txHistory');
+      document.getElementById('lblFirstName').textContent = t('firstName');
+      document.getElementById('lblLastName').textContent = t('lastName');
+      document.getElementById('lblPhone').textContent = t('phone');
+      document.getElementById('lblPhoto').textContent = t('photo');
+      document.getElementById('lblCancel').textContent = t('cancel');
+      document.getElementById('lblSave').textContent = t('save');
+      document.getElementById('shareModalTitle').textContent = t('shareReady');
+      document.getElementById('lblDownloadImg').textContent = t('downloadImg');
+      document.getElementById('lblOpenWa').textContent = t('openWa');
+      document.getElementById('lblCloseShare').textContent = t('close');
+    }
+
+    function toggleFilterPanel() {
+      document.getElementById('filterPanel').classList.toggle('open');
+      document.getElementById('filterToggleBtn').classList.toggle('active');
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === f);
+      });
+      renderClients();
+    }
+
+    function renderHome() {
+      let totalOwed = 0;
+      let totalIOwe = 0;
+      let owedCount = 0;
+      let oweCount = 0;
+
+      state.clients.forEach(c => {
+        const b = getClientBalance(c);
+        if (b > 0) {
+          totalOwed += b;
+          owedCount++;
+        } else if (b < 0) {
+          totalIOwe += Math.abs(b);
+          oweCount++;
+        }
+      });
+
+      document.getElementById('totalOwedToMe').textContent = formatMoney(totalOwed);
+      document.getElementById('totalIOwe').textContent = formatMoney(totalIOwe);
+      document.getElementById('clientsCount').textContent = `${state.clients.length} ${t('clientsWord')}`;
+      document.getElementById('filterAll').textContent = `${t('filterAll')} (${state.clients.length})`;
+      document.getElementById('filterOwed').textContent = `${t('filterOwed')} (${owedCount})`;
+      document.getElementById('filterOwe').textContent = `${t('filterOwe')} (${oweCount})`;
+
+      renderClients();
+    }
+
+    function renderClients() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const list = document.getElementById('clientList');
+      list.innerHTML = '';
+
+      const filtered = state.clients.filter(c => {
+        const name = getFullName(c).toLowerCase();
+        const phone = (c.phone || '').toLowerCase();
+        const matchQ = !q || name.includes(q) || phone.includes(q);
+        const bal = getClientBalance(c);
+        const matchF =
+          currentFilter === 'all' ||
+          (currentFilter === 'owed' && bal > 0) ||
+          (currentFilter === 'owe' && bal < 0);
+        return matchQ && matchF;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">${t('emptyClients')}</div>`;
+        return;
+      }
+
+      filtered.forEach(c => {
+        const bal = getClientBalance(c);
+        const cls = bal > 0 ? 'pos' : bal < 0 ? 'neg' : 'zero';
+        const tag = bal > 0 ? t('balPos') : bal < 0 ? t('balNeg') : t('balZero');
+        const avatarHtml = c.photo
+          ? `<img src="${c.photo}" class="avatar" alt="" />`
+          : `<div class="avatar">${getInitials(c)}</div>`;
+
+        const card = document.createElement('div');
+        card.className = `client-card ${cls}`;
+        card.onclick = () => openClientDetail(c.id);
+        card.innerHTML = `
+          ${avatarHtml}
+          <div class="client-info">
+            <div class="client-name">${escapeHtml(getFullName(c))}</div>
+            <div class="client-phone">${escapeHtml(c.phone || '-')}</div>
+          </div>
+          <div class="client-balance">
+            <div class="balance-val">${formatMoney(Math.abs(bal))}</div>
+            <div class="balance-tag">${tag}</div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Client modal
+    function openClientModal(id = null) {
+      editingClientId = id;
+      tempPhotoData = null;
+      const preview = document.getElementById('photoPreview');
+      document.getElementById('cPhoto').value = '';
+
+      if (id) {
+        const c = state.clients.find(x => x.id === id);
+        if (!c) return;
+        document.getElementById('clientModalTitle').textContent = t('modalEdit');
+        document.getElementById('cFirstName').value = c.firstName || '';
+        document.getElementById('cLastName').value = c.lastName || '';
+        document.getElementById('cPhone').value = c.phone || '';
+        if (c.photo) {
+          tempPhotoData = c.photo;
+          preview.src = c.photo;
+          preview.classList.remove('hidden');
+        } else {
+          preview.classList.add('hidden');
+        }
+      } else {
+        document.getElementById('clientModalTitle').textContent = t('modalAdd');
+        document.getElementById('cFirstName').value = '';
+        document.getElementById('cLastName').value = '';
+        document.getElementById('cPhone').value = '';
+        preview.classList.add('hidden');
+      }
+
+      document.getElementById('clientModal').classList.add('open');
+    }
+
+    function closeClientModal() {
+      document.getElementById('clientModal').classList.remove('open');
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSize = 220;
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+          } else {
+            if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          tempPhotoData = canvas.toDataURL('image/jpeg', 0.72);
+          const preview = document.getElementById('photoPreview');
+          preview.src = tempPhotoData;
+          preview.classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveClient() {
+      const firstName = document.getElementById('cFirstName').value.trim();
+      const lastName = document.getElementById('cLastName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+
+      if (!firstName) {
+        showToast(t('enterName'));
+        return;
+      }
+
+      if (editingClientId) {
+        const c = state.clients.find(x => x.id === editingClientId);
+        if (c) {
+          c.firstName = firstName;
+          c.lastName = lastName;
+          c.phone = phone;
+          c.photo = tempPhotoData;
+        }
+      } else {
+        state.clients.unshift({
+          id: Date.now().toString(),
+          firstName,
+          lastName,
+          phone,
+          photo: tempPhotoData,
+          transactions: []
+        });
+      }
+
+      saveData();
+      closeClientModal();
+      renderHome();
+      if (currentClientId) renderDetail();
+    }
+
+    // Detail View
+    function openClientDetail(id) {
+      currentClientId = id;
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('detailView').classList.remove('hidden');
+      document.getElementById('backBtn').classList.remove('hidden');
+      document.getElementById('txDate').value = new Date().toISOString().split('T')[0];
+      renderDetail();
+    }
+
+    function goHome() {
+      currentClientId = null;
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('backBtn').classList.add('hidden');
+      renderHome();
+    }
+
+    function renderDetail() {
+      const c = state.clients.find(x => x.id === currentClientId);
+      if (!c) return goHome();
+
+      const avatarEl = document.getElementById('detailAvatar');
+      if (c.photo) {
+        avatarEl.innerHTML = `<img src="${c.photo}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" alt="" />`;
+      } else {
+        avatarEl.textContent = getInitials(c);
+      }
+
+      document.getElementById('detailName').textContent = getFullName(c);
+      document.getElementById('detailPhone').textContent = c.phone || '-';
+
+      const bal = getClientBalance(c);
+      const balBox = document.getElementById('detailBalanceBox');
+      const balVal = document.getElementById('detailBalanceVal');
+      const balLbl = document.getElementById('detailBalanceLabel');
+
+      balVal.textContent = formatMoney(bal);
+      if (bal > 0) {
+        balLbl.textContent = t('balPos');
+        balVal.style.color = 'var(--green)';
+        balBox.style.background = 'var(--green-bg)';
+      } else if (bal < 0) {
+        balLbl.textContent = t('balNeg');
+        balVal.style.color = 'var(--red)';
+        balBox.style.background = 'var(--red-bg)';
+      } else {
+        balLbl.textContent = t('balZero');
+        balVal.style.color = 'var(--muted)';
+        balBox.style.background = 'var(--surface-2)';
+      }
+
+      const txList = document.getElementById('txList');
+      txList.innerHTML = '';
+      const txs = [...(c.transactions || [])].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id));
+
+      if (txs.length === 0) {
+        txList.innerHTML = `<div class="empty-state">${t('emptyTx')}</div>`;
+        return;
+      }
+
+      txs.forEach(tx => {
+        const isGave = tx.type === 'gave';
+        const item = document.createElement('div');
+        item.className = 'tx-item';
+        item.innerHTML = `
+          <div class="tx-left">
+            <div class="tx-type">${isGave ? t('txGave') : t('txTook')}</div>
+            <div class="tx-date">${escapeHtml(tx.date || '')}</div>
+            ${tx.note ? `<div class="tx-note">${escapeHtml(tx.note)}</div>` : ''}
+          </div>
+          <div class="tx-right">
+            <div class="tx-amount ${isGave ? 'gave' : 'took'}">${isGave ? '+' : '-'}${formatMoney(tx.amount)}</div>
+            <button class="icon-del" onclick="deleteTransaction('${tx.id}')" title="Delete">🗑️</button>
+          </div>
+        `;
+        txList.appendChild(item);
+      });
+    }
+
+    function addTransaction(type) {
+      const c = state.clients.find(x => x.id === currentClientId);
+      if (!c) return;
+      const amount = parseFloat(document.getElementById('txAmount').value);
+      const date = document.getElementById('txDate').value || new Date().toISOString().split('T')[0];
+      const note = document.getElementById('txNote').value.trim();
+
+      if (!amount || amount <= 0) {
+        showToast(t('enterAmount'));
+        return;
+      }
+
+      if (!c.transactions) c.transactions = [];
+      c.transactions.push({
+        id: Date.now().toString(),
+        type,
+        amount,
+        date,
+        note
+      });
+
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txNote').value = '';
+      saveData();
+      renderDetail();
+    }
+
+    function deleteTransaction(txId) {
+      if (!confirm(t('confirmDeleteTx'))) return;
+      const c = state.clients.find(x => x.id === currentClientId);
+      if (!c) return;
+      c.transactions = (c.transactions || []).filter(x => x.id !== txId);
+      saveData();
+      renderDetail();
+    }
+
+    function deleteCurrentClient() {
+      if (!confirm(t('confirmDeleteClient'))) return;
+      state.clients = state.clients.filter(x => x.id !== currentClientId);
+      saveData();
+      goHome();
+    }
+
+    // Backup & Restore
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `karne-credit-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(t('backupSaved'));
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !Array.isArray(parsed.clients)) throw new Error('Invalid');
+          state = parsed;
+          saveData();
+          renderHome();
+          showToast(t('backupRestored'));
+        } catch (err) {
+          showToast(t('backupInvalid'));
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    // Format Moroccan phone for wa.me
+    function formatWaPhone(phone) {
+      let p = (phone || '').replace(/\D/g, '');
+      if (p.startsWith('0')) p = '212' + p.slice(1);
+      return p;
+    }
+
+    // Copy text account
+    async function copyAccountText() {
+      const c = state.clients.find(x => x.id === currentClientId);
+      if (!c) return;
+      const bal = getClientBalance(c);
+      const status = bal > 0 ? t('balPos') : bal < 0 ? t('balNeg') : t('balZero');
+      const today = new Date().toISOString().split('T')[0];
+
+      let lines = [];
+      lines.push(`${t('statementTitle')} - ${getFullName(c)}`);
+      if (c.phone) lines.push(`${t('phone')}: ${c.phone}`);
+      lines.push(`${t('today')}: ${today}`);
+      lines.push('----------------');
+
+      const sorted = [...(c.transactions || [])].sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.id.localeCompare(b.id));
+      let running = 0;
+      sorted.forEach(tx => {
+        running += tx.type === 'gave' ? Number(tx.amount) : -Number(tx.amount);
+        const sign = tx.type === 'gave' ? `+${tx.amount}` : `-${tx.amount}`;
+        const noteStr = tx.note ? ` (${tx.note})` : '';
+        lines.push(`${tx.date}: ${sign} DH${noteStr} | ${t('tblBal')}: ${running.toFixed(2)} DH`);
+      });
+
+      lines.push('----------------');
+      lines.push(`${t('tblTotal')}: ${bal.toFixed(2)} DH (${status})`);
+
+      const text = lines.join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(t('copied'));
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(t('copied'));
+      }
+    }
+
+    // Generate Canvas Statement Image
+    async function generateStatementCanvas(client) {
+      const isRtl = t('dir') === 'rtl';
+      const sorted = [...(client.transactions || [])].sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.id.localeCompare(b.id));
+      const rowH = 44;
+      const headerH = 220;
+      const tableHeaderH = 48;
+      const footerH = 110;
+      const width = 800;
+      const height = Math.max(460, headerH + tableHeaderH + Math.max(1, sorted.length) * rowH + footerH);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, width, height);
+
+      // Header Banner
+      const grad = ctx.createLinearGradient(0, 0, width, headerH);
+      grad.addColorStop(0, '#1e3a8a');
+      grad.addColorStop(1, '#2563eb');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, headerH - 30);
+
+      // Avatar circle
+      const avX = isRtl ? width - 95 : 95;
+      const avY = 95;
+      const avR = 52;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(avX, avY, avR, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.clip();
+
+      if (client.photo) {
+        await new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, avX - avR, avY - avR, avR * 2, avR * 2);
+            resolve();
+          };
+          img.onerror = resolve;
+          img.src = client.photo;
+        });
+      } else {
+        ctx.fillStyle = '#2563eb';
+        ctx.font = 'bold 38px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(getInitials(client), avX, avY + 2);
+      }
+      ctx.restore();
+
+      // Header text
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = isRtl ? 'right' : 'left';
+      ctx.textBaseline = 'top';
+      const textX = isRtl ? width - 170 : 170;
+
+      ctx.font = 'bold 32px Arial';
+      ctx.fillText(getFullName(client), textX, 48);
+
+      ctx.font = '20px Arial';
+      ctx.fillStyle = '#dbeafe';
+      if (client.phone) ctx.fillText(client.phone, textX, 94);
+
+      const today = new Date().toISOString().split('T')[0];
+      ctx.font = '18px Arial';
+      ctx.fillText(`${t('statementTitle')} • ${t('today')}: ${today}`, textX, 130);
+
+      // Table Header
+      const tblTop = headerH - 10;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(30, tblTop, width - 60, tableHeaderH);
+
+      const cols = isRtl
+        ? [width - 55, width - 250, width - 440, 60]
+        : [55, 250, 440, width - 60];
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 20px Arial';
+      ctx.textBaseline = 'middle';
+      const thY = tblTop + tableHeaderH / 2;
+
+      ctx.textAlign = isRtl ? 'right' : 'left';
+      ctx.fillText(t('tblDate'), cols[0], thY);
+      ctx.textAlign = 'center';
+      ctx.fillText(t('tblGave'), cols[1], thY);
+      ctx.fillText(t('tblTook'), cols[2], thY);
+      ctx.textAlign = isRtl ? 'left' : 'right';
+      ctx.fillText(t('tblBal'), cols[3], thY);
+
+      // Rows
+      let running = 0;
+      let y = tblTop + tableHeaderH;
+      if (sorted.length === 0) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '20px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(t('emptyTx'), width / 2, y + rowH / 2);
+        y += rowH;
+      } else {
+        sorted.forEach((tx, idx) => {
+          const amt = Number(tx.amount) || 0;
+          running += tx.type === 'gave' ? amt : -amt;
+
+          ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f1f5f9';
+          ctx.fillRect(30, y, width - 60, rowH);
+
+          const midY = y + rowH / 2;
+          ctx.font = '19px Arial';
+
+          ctx.fillStyle = '#334155';
+          ctx.textAlign = isRtl ? 'right' : 'left';
+          ctx.fillText(tx.date || '', cols[0], midY);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#16a34a';
+          ctx.fillText(tx.type === 'gave' ? amt.toFixed(2) : '-', cols[1], midY);
+
+          ctx.fillStyle = '#dc2626';
+          ctx.fillText(tx.type === 'took' ? amt.toFixed(2) : '-', cols[2], midY);
+
+          ctx.textAlign = isRtl ? 'left' : 'right';
+          ctx.fillStyle = running > 0 ? '#16a34a' : running < 0 ? '#dc2626' : '#475569';
+          ctx.font = 'bold 19px Arial';
+          ctx.fillText(running.toFixed(2), cols[3], midY);
+
+          y += rowH;
+        });
+      }
+
+      // Total Footer
+      const totalBal = getClientBalance(client);
+      const footY = y + 20;
+      ctx.fillStyle = totalBal > 0 ? '#dcfce7' : totalBal < 0 ? '#fee2e2' : '#e2e8f0';
+      ctx.fillRect(30, footY, width - 60, 68);
+
+      ctx.fillStyle = totalBal > 0 ? '#166534' : totalBal < 0 ? '#991b1b' : '#334155';
+      ctx.font = 'bold 26px Arial';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = isRtl ? 'right' : 'left';
+      ctx.fillText(t('tblTotal'), isRtl ? width - 55 : 55, footY + 34);
+
+      ctx.textAlign = isRtl ? 'left' : 'right';
+      ctx.fillText(formatMoney(totalBal), isRtl ? 55 : width - 55, footY + 34);
+
+      return canvas;
+    }
+
+    async function shareWhatsAppImage() {
+      const c = state.clients.find(x => x.id === currentClientId);
+      if (!c) return;
+
+      const canvas = await generateStatementCanvas(c);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      const file = new File([blob], `credit-${(c.firstName || 'client').replace(/\s+/g, '_')}.png`, { type: 'image/png' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: t('statementTitle'),
+            text: `${t('statementTitle')} - ${getFullName(c)}`
+          });
+          return;
+        } catch (err) {
+          // User cancelled or share failed, fall back to modal
+        }
+      }
+
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('sharePreviewImg').src = dataUrl;
+      const dl = document.getElementById('downloadImgLink');
+      dl.href = dataUrl;
+      dl.download = file.name;
+
+      const waPhone = formatWaPhone(c.phone);
+      const waLink = document.getElementById('waChatLink');
+      waLink.href = waPhone ? `https://wa.me/${waPhone}` : 'https://wa.me/';
+
+      document.getElementById('shareModal').classList.add('open');
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.remove('open');
+    }
+
+    // Boot
+    loadData();
+    initTheme();
+    applyLanguage();
+    renderHome();
+  </script>
+</body>
+</html>
